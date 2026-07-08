@@ -13,7 +13,7 @@ class Auth extends BaseController
             return redirect()->to('/admin/dashboard');
         }
         
-        return view('auth/login', ['title' => 'Login - Grand Azahra Perfume']);
+        return view('auth/login', ['title' => 'Login - Salman Olfactive']);
     }
 
     public function loginProcess()

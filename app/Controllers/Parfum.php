@@ -18,7 +18,7 @@ class Parfum extends BaseController
     public function index()
     {
         $data = [
-            'title'  => 'Grand Azahra Perfume - Koleksi Wewangian Premium',
+            'title'  => 'Salman Olfactive - Koleksi Wewangian Premium',
             'produk' => $this->produkModel->findAll()
         ];
         return view('user/index', $data);

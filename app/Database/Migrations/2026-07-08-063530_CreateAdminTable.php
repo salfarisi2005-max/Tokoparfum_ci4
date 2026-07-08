@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Database\Migrations;
+
+use CodeIgniter\Database\Migration;
+
+class CreateAdminTable extends Migration
+{
+    public function up()
+    {
+        $this->forge->addField([
+            'id' => [
+                'type'           => 'INT',
+                'constraint'     => 11,
+                'unsigned'       => true,
+                'auto_increment' => true,
+            ],
+            'nama_admin' => [
+                'type'       => 'VARCHAR',
+                'constraint' => '100',
+            ],
+            'username' => [
+                'type'       => 'VARCHAR',
+                'constraint' => '50',
+            ],
+            'password' => [
+                'type'       => 'VARCHAR',
+                'constraint' => '255', // Wajib 255 karakter untuk menampung password_hash
+            ],
+            'created_at' => [
+                'type' => 'DATETIME',
+                'null' => true,
+            ],
+            'updated_at' => [
+                'type' => 'DATETIME',
+                'null' => true,
+            ],
+        ]);
+
+        $this->forge->addKey('id', true);
+        $this->forge->addUniqueKey('username'); // Menjaga agar username admin tidak ada yang kembar
+        $this->forge->createTable('admin'); // Nama tabelnya khusus: admin
+    }
+
+    public function down()
+    {
+        $this->forge->dropTable('admin');
+    }
+}
